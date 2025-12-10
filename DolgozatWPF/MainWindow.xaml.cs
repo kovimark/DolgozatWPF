@@ -53,7 +53,17 @@ namespace DolgozatWPF
 
         private void HozzaAdas(object sender, RoutedEventArgs e)
         {
-
+            int eletkora;
+            int pontszama;
+            if (nev.Text.Length>0&&int.TryParse(eletkor.Text, out eletkora)&& eletkora > 6&& int.TryParse(pontszam.Text, out pontszama)&&pontszama>=0&&pontszama<=100)
+            {
+                dolgozatok.Add(new Dolgozat(nev.Text, eletkora, pontszama));
+                dataGrid.Items.Refresh();
+            }
+            else
+            {
+                MessageBox.Show("Hibás adatbevitel!");
+            }
         }
 
         private void Elment(object sender, RoutedEventArgs e)
