@@ -69,6 +69,32 @@ namespace DolgozatWPF
         private void Elment(object sender, RoutedEventArgs e)
         {
 
+            if (dolgozatok == null)
+            {
+                MessageBox.Show("Nincsenek dolgozatok","Hiba",MessageBoxButton.OK,MessageBoxImage.Error );
+                return;
+            }
+
+            string fajlba = "";
+            foreach (var d in dolgozatok)
+            {
+                fajlba+=d.Nev + ";" + d.Eletkor + ";" + d.Pontszam + "\n";
+            }
+            try
+            {
+                File.WriteAllText("dolgozatok.txt", fajlba);
+                MessageBox.Show("Sikeres mentés!", "Mentés", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (ArgumentException ae)
+            {
+                MessageBox.Show("Nem megfelelő argumentum!", "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch (IOException ioe)
+            {
+                MessageBox.Show("Hibás fájl elérési út", "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            
+
         }
     }
 }
