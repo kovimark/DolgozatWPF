@@ -20,5 +20,10 @@ namespace DolgozatWPF
         {
             InitializeComponent();
         }
+
+        private void HozzaAdas(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
